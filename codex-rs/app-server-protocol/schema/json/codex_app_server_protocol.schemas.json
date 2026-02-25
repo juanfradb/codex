@@ -7720,7 +7720,7 @@
       "CollaborationModePreset": {
         "description": "EXPERIMENTAL - collaboration mode preset metadata for clients.",
         "properties": {
-          "developerInstructions": {
+          "developer_instructions": {
             "deprecated": true,
             "type": [
               "string",
@@ -7746,7 +7746,7 @@
           "name": {
             "type": "string"
           },
-          "reasoningEffort": {
+          "reasoning_effort": {
             "anyOf": [
               {
                 "anyOf": [
