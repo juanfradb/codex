@@ -25,7 +25,10 @@ pub(crate) fn builtins_for_input(
         })
         .filter(|(_, cmd)| connectors_enabled || *cmd != SlashCommand::Apps)
         .filter(|(_, cmd)| personality_command_enabled || *cmd != SlashCommand::Personality)
-        .filter(|(_, cmd)| realtime_conversation_enabled || *cmd != SlashCommand::Realtime)
+        .filter(|(_, cmd)| {
+            realtime_conversation_enabled
+                || !matches!(*cmd, SlashCommand::Realtime | SlashCommand::Audio)
+        })
         .collect()
 }
 
@@ -93,6 +96,14 @@ mod tests {
     fn realtime_command_is_hidden_when_realtime_is_disabled() {
         assert_eq!(
             find_builtin_command("realtime", true, true, true, false, false),
+            None
+        );
+    }
+
+    #[test]
+    fn audio_command_is_hidden_when_realtime_is_disabled() {
+        assert_eq!(
+            find_builtin_command("audio", true, true, true, false, false),
             None
         );
     }
